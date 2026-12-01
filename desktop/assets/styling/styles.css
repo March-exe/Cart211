@@ -463,6 +463,72 @@ h6:hover {
 }
 
 /* =========================
+NOTES APP
+========================= */
+/* window*/
+
+#note_icon {
+
+
+    position: absolute;
+    top: 60px;
+    right: 200px;
+
+
+}
+
+.note-title {
+
+
+    position: relative;
+
+
+    /* margin across all sides of the shape */
+    margin: 5px;
+    height: 25px;
+
+    background-color: #000000;
+    color: white;
+
+}
+
+#note-window {
+
+    top: 200px;
+    right: 700px;
+
+    position: absolute;
+
+    background-color: #e6b402;
+    width: 250px;
+    height: 215px;
+
+    position: absolute;
+
+
+    border-right: 2px solid #000000;
+    border-bottom: 5px solid #000000;
+
+    display: none;
+}
+
+#note_icon:hover {
+
+    width: 75px;
+    height: 75px;
+
+    background-color: #00016f;
+    opacity: 0.5;
+
+}
+
+.note-select:hover {
+
+    color: white;
+    background-color: #000000;
+}
+
+/* =========================
 RECYCLING BIN
 ========================= */
 /* clock styling and placement */
@@ -484,16 +550,20 @@ RECYCLING BIN
     border-right: 2px solid #000000;
     border-bottom: 2px solid #000000;
 
-    display: block;
+    display: none;
 }
 
 #recycle_icon:hover {
 
+    width: 75px;
+    height: 75px;
+
     background-color: #00016f;
     opacity: 0.5;
 
+    padding-bottom: 8px;
 
-    width: 75px;
+
 
 }
 
@@ -561,6 +631,8 @@ RECYCLING BIN
 #dump-desktop-img:hover {
 
     cursor: pointer;
+    width: 290px;
+    height: 260px;
 }
 
 
@@ -568,4 +640,58 @@ RECYCLING BIN
 
 /* responsive design */
 
-@media (max-width: 1024px) {}
+@media (max-width: 400px) {
+
+
+    #recycling-window {
+
+        top: 200px;
+        right: 900px;
+        position: absolute;
+
+        width: 300px;
+        height: 300px;
+
+        color: black;
+        background-color: #acacac;
+
+        border-left: 2px solid #ffffff;
+        border-top: 2px solid #ffffff;
+        border-right: 2px solid #000000;
+        border-bottom: 2px solid #000000;
+
+        display: none;
+    }
+
+
+    #start-window {
+
+        z-index: 10;
+    }
+
+    #note-window {
+
+        right: 10px;
+    }
+
+    #clock-window {
+
+        bottom: 100px;
+        right: 10px;
+        position: absolute;
+
+        flex-direction: column;
+        width: 300px;
+        height: 300px;
+
+        color: black;
+        background-color: #acacac;
+
+        border-left: 2px solid #ffffff;
+        border-top: 2px solid #ffffff;
+        border-right: 2px solid #000000;
+        border-bottom: 2px solid #000000;
+
+        display: block;
+    }
+}

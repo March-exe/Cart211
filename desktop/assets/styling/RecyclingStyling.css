@@ -295,15 +295,8 @@ this should be its own unqiue styling but i share this across pages prob login-b
 
 }
 
-#digiC:hover {
-
-    cursor: pointer;
-    border-left: 2px solid #ffffff;
-    border-top: 2px solid #ffffff;
-    border-bottom: 2px solid #000000;
-    border-right: 2px solid #000000;
-}
-
+/* 
+removed the hover function on digiC since i dont want interaction on this page */
 
 
 h5 {
@@ -349,7 +342,7 @@ h6:hover {
     border-right: 2px solid #000000;
     border-bottom: 2px solid #000000;
 
-    display: block;
+    display: none;
     z-index: 11;
 }
 
@@ -379,25 +372,6 @@ RECYCLING BIN
 ========================= */
 /* clock styling and placement */
 
-#recycling-window {
-
-    top: 200px;
-    right: 900px;
-    position: absolute;
-
-    width: 300px;
-    height: 300px;
-
-    color: black;
-    background-color: #acacac;
-
-    border-left: 2px solid #ffffff;
-    border-top: 2px solid #ffffff;
-    border-right: 2px solid #000000;
-    border-bottom: 2px solid #000000;
-
-    display: block;
-}
 
 #recycle_icon:hover {
 
@@ -474,8 +448,19 @@ RECYCLING BIN
 #dump-desktop-img:hover {
 
     cursor: pointer;
+
 }
 
+#NavOverlay {
+
+    z-index: 100;
+    position: absolute;
+}
+
+/* =========================
+CLOSE RECYCLING BIN BUTTON
+========================= */
+/* clock styling and placement */
 
 
 

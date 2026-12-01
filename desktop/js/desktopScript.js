@@ -1,9 +1,8 @@
 /**
- * DIGITAL CLOCK
+ * CLick, open, redirect detection
  * 
- * this code is meant to limit access to my site via password and username 
- * protection. if you input the correct password and hit 'login' it works
- */
+ * This script file controls specific key clicks on the desktop page.
+ * it will check all the apps as well as interactions such as within the time/date properties and the start menu.  */
 
 "use strict";
 
@@ -26,11 +25,6 @@ logoutButton.addEventListener("click", logout);
 garbageButton = document.getElementById("dump");
 
 garbageButton.addEventListener("click", garbage);
-
-//recycling bin icon
-garbageIcon = document.getElementById("dump-desktop-img");
-
-garbageIcon.addEventListener("click", garbage);
 
 
 function logout() {
