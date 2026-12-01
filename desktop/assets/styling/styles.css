@@ -548,6 +548,20 @@ NOTES APP
     display: none;
 }
 
+.closeX {
+
+    top: 0px;
+    right: 5px;
+    position: absolute;
+
+    color: white;
+}
+
+.closeX:hover {
+
+    color: grey;
+}
+
 .written {
 
     pointer-events: none;
