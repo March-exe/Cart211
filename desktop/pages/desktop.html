@@ -19,9 +19,9 @@
     <!-- Library script(s) -->
 
     <!-- p5.min.js is the main p5 library -->
-    <!-- <script src="../js/libraries/p5.min.js"></script> -->
+    <script src="../js/libraries/p5.min.js"></script>
     <!-- p5.sound.min.js allows us to use sound -->
-    <!-- <script src="../js/libraries/p5.sound.min.js"></script> -->
+    <script src="../js/libraries/p5.sound.min.js"></script>
 
 
 </head>
@@ -43,21 +43,7 @@
 
 
     <!-- NAVIGATION -->
-    <div>
-        <nav>
 
-            <!-- Links to other pages of the website. -->
-            <a href="../index.html">Login</a>
-
-            <a href="./desktop.html">Desktop</a>
-
-            <a href="./recyclingBin.html">garbage dump</a>
-
-
-
-        </nav>
-
-    </div>
 
     <!-- APPLICATIONS -->
     <div id="applications">
@@ -67,9 +53,11 @@
 
             <!-- MY COMPUTER-->
 
-            <img class="appImgs" src="../assets/images/computer_explorer_cool-0.png" Start button">
-            <p class="appText" style="margin-left: -8px;">my computer</p>
+            <div id="desktopception">
+                <img class="appImgs" src="../assets/images/computer_explorer_cool-0.png" Start button">
+                <p class="appText" style="margin-left: -8px;">my computer</p>
 
+            </div>
             <!-- RECYCLING BIN-->
             <div id="recycle_icon" onclick="showWindow('recycling-window')">
                 <img class="appImgs" src="../assets/images/recycle_bin_full_cool-0.png" Start button">
@@ -227,7 +215,7 @@
 
     <div id="clock-window">
         <div class="clock-title">
-            <h5>Date/Time Properties</h5>
+            <h5>Time</h5>
 
             <div class="closeX" onclick="showWindow('clock-window')">
 
@@ -235,32 +223,15 @@
             </div>
         </div>
 
-        <p>Time</p>
+
         <!-- FULL CLOCK -->
         <canvas id="canvas" width="400" height="400" style="background-color:#acacac"></canvas>
 
-        <canvas id="Grid" width="160" height="200" style="background-color:#999"></canvas>
+
 
 
     </div>
-    <script>
 
-        const gridCvs = document.getElementById("Grid");
-        const gridCtx = canvas.getContext("2d");
-        let grid = []
-
-        function createGrid() {
-
-            for (let num = 0; num < 13; num + 10) {
-
-                stroke(0)
-                line(num, num, width, height)
-
-            }
-        }
-
-
-    </script>
     <!-- ROUND CLOCK -->
     <!-- W3 schools Clock tutorial (link found in citation.txt)-->
     <script>
@@ -361,7 +332,10 @@
         </div>
         <h6>Settings</h6>
         <h6>Display</h6>
-        <h6>Console</h6>
+
+        <div class="console-click" onclick="showWindow('ConsoleWin')">
+            <h6>Console</h6>
+        </div>
 
         <div id="log-out">
             <h6>Log-out</h6>
@@ -370,7 +344,91 @@
 
 
     </div>
-    <!--    RECYCLING BIN-->
+
+    <!-- CONSOLE WINDOW -->
+    <div id="ConsoleWin">
+        <!--clock title is a universal division to create the title bars-->
+        <div class="console-title">
+            <h5>Console</h5>
+            <!-- X for closing window-->
+            <div class="closeX" onclick="showWindow('ConsoleWin')">
+                <h5>X</h5>
+            </div>
+
+        </div>
+
+        <div id="consolePrompt"></div>
+
+
+
+
+
+
+    </div>
+    <!-- script for the command prompt in console-->
+    <script>
+        let consoleSketch = function (p) {
+
+            let currentInput = "";
+            let commandHistory = [];
+            let password = "hello";
+            let prompt = "C:/Users/march > ";
+
+            p.setup = function () {
+                let canvas = p.createCanvas(400, 200);
+                canvas.parent("consolePrompt");
+            };
+
+            p.keyPressed = function () {
+
+                if (p.key === "Enter") {
+
+                    commandHistory.push(prompt + currentInput);
+
+                    if (currentInput === password) {
+                        console.log("Password accepted!");
+                    }
+
+                    currentInput = "";
+                }
+
+                else if (p.key === "Backspace") {
+                    currentInput = currentInput.slice(0, -1);
+                }
+
+                else if (p.key.length === 1) {
+                    currentInput += p.key;
+                }
+
+            };
+
+            p.draw = function () {
+
+                p.background(0);
+                p.fill(0, 255, 0);
+                p.textSize(14);
+
+                for (let i = 0; i < commandHistory.length; i++) {
+                    p.text(commandHistory[i], 10, 20 + i * 20);
+                }
+
+                p.text(prompt + currentInput, 10, 20 + commandHistory.length * 20);
+
+            };
+
+        };
+
+        new p5(consoleSketch);
+
+    </script>
+
+    <!-- END script for the command prompt in console-->
+
+
+
+    <!-- end of console prompt -->
+
+    <!--    RECYCLING BIN WINDOW-->
 
     <div id="recycling-window">
         <div class="recycling-title">

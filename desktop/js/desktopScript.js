@@ -11,6 +11,9 @@
 */
 let logoutButton
 let garbageButton
+
+
+let MyDesktopButton
 function setup() {
 
 
@@ -26,6 +29,11 @@ garbageButton = document.getElementById("dump");
 
 garbageButton.addEventListener("click", garbage);
 
+MyDesktopButton = document.getElementById("desktopception");
+
+MyDesktopButton.addEventListener("click", desktopNewPage);
+
+
 
 function logout() {
 
@@ -35,11 +43,20 @@ function logout() {
 
 }
 
+
 function garbage() {
 
     console.log("GARBAGE works!");
 
     window.location.href = "./recyclingBin.html";
+
+}
+
+function desktopNewPage() {
+
+    console.log("desktopception works!");
+
+    window.location.href = "../253/Desktopcetion/index.html";
 
 }
 
@@ -84,3 +101,8 @@ function drawWaveGrid() {
         endShape();
     }
 }
+
+//drawing onto an actual canvas
+
+
+
